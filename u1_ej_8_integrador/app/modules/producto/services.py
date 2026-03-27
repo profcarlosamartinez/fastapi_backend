@@ -60,3 +60,22 @@ def obtener_estado_stock(id: int) -> Optional[dict]:
         "bajo_stock_minimo": alerta_stock,
         "activo": producto.activo,
     }
+
+
+def actualizar_stock(id_producto: int, cantidad: int):
+    producto = next((p for p in db_productos if p.id == id_producto), None)
+
+    if not producto:
+        raise LookupError(f"No se encontró el producto con ID {id_producto}")
+
+    if not producto.activo:
+        raise ValueError(f"Producto {producto.nombre} desactivado o borrado")
+
+    if producto.stock + cantidad < 0:
+        raise ValueError(
+            f"Stock insuficiente de {producto.nombre}. Disponible: {producto.stock}"
+        )
+
+    producto.stock += cantidad
+
+    return producto
