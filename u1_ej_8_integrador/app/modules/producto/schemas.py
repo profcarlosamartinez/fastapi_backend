@@ -3,11 +3,11 @@ from typing import Optional
 
 
 class ProductoBase(BaseModel):
-    nombre: str = Field(..., example="Silla de Oficina")
-    categoria: str = Field(..., pattern=r"^[A-Z]{3}-\d{2}$", example="MUE-01")
-    precio: float = Field(gt=0, example=150.50)
-    stock: int = Field(ge=0, example=20)
-    stock_minimo: int = Field(ge=0, example=5)
+    nombre: str = Field(..., example="Silla de Oficina")  # type: ignore
+    categoria: str = Field(..., pattern=r"^[A-Z]{3}-\d{2}$", example="MUE-01")  # type: ignore
+    precio: float = Field(gt=0, example=150.50)  # type: ignore
+    stock: int = Field(ge=0, example=20)  # type: ignore
+    stock_minimo: int = Field(ge=0, example=5)  # type: ignore
     activo: bool = True
 
 
