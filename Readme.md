@@ -1,12 +1,51 @@
-## Activar entorno
+# Trabajo Practico Integrador FastAPI
 
-En directorio: fastapi_backend
-source .venv/bin/activate
+## Ramirez Rodrigo - Comision 2 - UTN
 
-## Ir al directorio del ejercicio
+# 📦 Módulo de Movimientos
 
-Ej: (.venv) ➜ fastapi_backend cd u_01/u1_ej4/
+Este módulo gestiona los movimientos de productos (entradas y salidas) dentro del sistema, permitiendo su creación, consulta y análisis básico.
 
-## Ejecutar servidor de desarrollo con Endpints
+---
 
-(.venv) ➜ u1_ej4 python -m fastapi dev ej_4_1.py
+## 🔌 Endpoints
+
+### ➕ Crear movimiento
+
+**POST** `/movimientos/`
+
+Crea un nuevo movimiento de stock.
+
+---
+
+### 📋 Listar movimientos
+
+**GET** `/movimientos/`
+
+Devuelve todos los movimientos registrados.
+
+Permite filtrar por tipo de movimiento mediante query param opcional.
+
+---
+
+### 🔍 Detalle de movimiento
+
+**GET** `/movimientos/{id}`
+
+Retorna la información de un movimiento específico según su ID.
+
+---
+
+### 📊 Dashboard de movimientos
+
+**GET** `/movimientos/dashboard`
+
+Devuelve un resumen general de los movimientos, incluyendo estadísticas básicas del sistema.
+
+---
+
+## 🧠 Notas
+
+- Los datos se almacenan en memoria.
+- Se utilizan validaciones con Pydantic y enums para el tipo de movimiento.
+- Se crearon instancias de productos para tener al levantar la app
