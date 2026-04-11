@@ -1,6 +1,6 @@
 from fastapi import APIRouter, status, HTTPException, Query, Path
 from . import schemas, services
-from typing import List
+from typing import List, Optional
 
 router = APIRouter(prefix="/movimientos", tags=["Movimientos"])
 
@@ -21,8 +21,12 @@ def crear_movimiento(movimiento: schemas.MovimientoCreate):
 @router.get(
     "/", response_model=List[schemas.MovimientoRead], status_code=status.HTTP_200_OK
 )
-def get_movimientos(skip: int = Query(0, ge=0), limit: int = Query(10, le=50)):
-    return services.obtener_todos(skip, limit)
+def get_movimientos(
+    skip: int = Query(0, ge=0),
+    limit: int = Query(10, le=50),
+    tipo_movimiento: Optional[schemas.TIPO_MOVIMIENTO] = None,
+):
+    return services.obtener_todos(skip, limit, tipo_movimiento)
 
 
 @router.get(

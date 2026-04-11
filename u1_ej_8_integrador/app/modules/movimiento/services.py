@@ -42,8 +42,16 @@ def crear(data: MovimientoCreate) -> MovimientoRead:
     return nuevo_movimiento
 
 
-def obtener_todos(skip: int, limit: int) -> List[MovimientoRead]:
-    return db_movimientos[skip : skip + limit]
+def obtener_todos(
+    skip: int, limit: int, movimiento: Optional[TIPO_MOVIMIENTO] = None
+) -> List[MovimientoRead]:
+
+    resultados = db_movimientos
+
+    if movimiento:
+        resultados = [m for m in db_movimientos if m.tipo_movimiento == movimiento]
+
+    return resultados[skip : skip + limit]
 
 
 def obtener_por_id(id: int) -> Optional[MovimientoRead]:
