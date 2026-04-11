@@ -2,8 +2,54 @@ from typing import List, Optional
 from .schemas import ProductoCreate, ProductoRead
 
 # Simulamos que la BD guarda objetos tipo ProductoRead (con ID asignado)
-db_productos: List[ProductoRead] = []
-id_counter = 1
+db_productos: List[ProductoRead] = [
+    ProductoRead(
+        id=1,
+        nombre="Silla de Oficina Ergo",
+        categoria="MUE-01",
+        precio=45000.0,
+        stock=10,
+        stock_minimo=2,
+        activo=True,
+    ),
+    ProductoRead(
+        id=2,
+        nombre="Escritorio Minimalista",
+        categoria="MUE-01",
+        precio=85000.0,
+        stock=5,
+        stock_minimo=1,
+        activo=True,
+    ),
+    ProductoRead(
+        id=3,
+        nombre="Mouse Inalámbrico Logitech",
+        categoria="TEC-02",
+        precio=12000.0,
+        stock=30,
+        stock_minimo=5,
+        activo=True,
+    ),
+    ProductoRead(
+        id=4,
+        nombre="Teclado Mecánico Redragon",
+        categoria="TEC-02",
+        precio=25000.0,
+        stock=15,
+        stock_minimo=3,
+        activo=True,
+    ),
+    ProductoRead(
+        id=5,
+        nombre="Lámpara LED Escritorio",
+        categoria="HOG-03",
+        precio=8000.0,
+        stock=8,
+        stock_minimo=2,
+        activo=True,
+    ),
+]
+id_counter = 6
 
 
 def crear(data: ProductoCreate) -> ProductoRead:
